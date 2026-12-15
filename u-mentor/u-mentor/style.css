@@ -1,0 +1,84 @@
+/* General Page Design */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6fb;
+    color: #263238;
+    margin: 0;
+    padding: 30px;
+}
+
+/* Main Headings */
+h1 {
+    color: #263b70;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #354b80;
+}
+
+/* Forms */
+form {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    max-width: 600px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccd2df;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* Buttons */
+button {
+    background-color: #435da8;
+    color: white;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #304781;
+}
+
+/* Links */
+a {
+    color: #435da8;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Content Sections */
+hr {
+    border: none;
+    border-top: 1px solid #dce1eb;
+    margin: 25px 0;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    form {
+        padding: 18px;
+    }
+}
