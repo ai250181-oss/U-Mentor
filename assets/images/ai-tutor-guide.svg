@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" role="img" aria-label="AI Micro-Tutor three-part explanation framework">
+  <rect width="420" height="260" rx="16" fill="#f4f7fd"/>
+  <rect x="24" y="24" width="372" height="212" rx="12" fill="#ffffff" stroke="#dce3f0"/>
+  <text x="44" y="54" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#162852">3-Step AI Micro-Tutor Method</text>
+  <rect x="44" y="72" width="332" height="44" rx="8" fill="#e7eefc"/>
+  <text x="60" y="99" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#162852">1. Root Concept Explanation</text>
+  <rect x="44" y="124" width="332" height="44" rx="8" fill="#fff4d6"/>
+  <text x="60" y="151" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#8a5300">2. Why Common Mistakes Happen</text>
+  <rect x="44" y="176" width="332" height="44" rx="8" fill="#e6f4ea"/>
+  <text x="60" y="203" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#146c43">3. Practical Analogy &amp; Example</text>
+</svg>

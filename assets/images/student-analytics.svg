@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" role="img" aria-label="Student analytics bar chart and mastery indicator">
+  <rect width="420" height="260" rx="16" fill="#f4f7fd"/>
+  <rect x="24" y="24" width="372" height="212" rx="12" fill="#ffffff" stroke="#dce3f0"/>
+  <text x="44" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#162852">Topic Performance Analytics</text>
+  <rect x="54" y="140" width="44" height="66" rx="6" fill="#2d54b8"/>
+  <rect x="116" y="95" width="44" height="111" rx="6" fill="#146c43"/>
+  <rect x="178" y="162" width="44" height="44" rx="6" fill="#c8323e"/>
+  <rect x="240" y="110" width="44" height="96" rx="6" fill="#2d54b8"/>
+  <rect x="302" y="150" width="44" height="56" rx="6" fill="#c8323e"/>
+  <line x1="44" y1="206" x2="368" y2="206" stroke="#c3cde0" stroke-width="2"/>
+  <text x="76" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#3d4d6b">HTML</text>
+  <text x="138" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#3d4d6b">CSS</text>
+  <text x="200" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#b02a37">JS</text>
+  <text x="262" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#3d4d6b">PHP</text>
+  <text x="324" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#b02a37">SQL</text>
+</svg>
