@@ -751,7 +751,7 @@ tr:hover td {
 }
 
 /* ==========================================================================
-   Quiz, Tutor, Materials & Planner Components
+   Quiz, Materials & Planner Components
    ========================================================================== */
 .option-label {
     display: flex;
@@ -799,29 +799,6 @@ tr:hover td {
     background: var(--blue-600);
     color: #fff;
     border-color: var(--blue-600);
-}
-
-.tutor-structured {
-    display: grid;
-    gap: 14px;
-    margin-top: 18px;
-}
-
-.tutor-block {
-    background: var(--blue-50);
-    border-left: 4px solid var(--blue-600);
-    border-radius: var(--radius-sm);
-    padding: 16px;
-}
-
-.tutor-block h3 {
-    font-size: 1rem;
-    margin-bottom: 6px;
-}
-
-.tutor-block p {
-    margin: 0;
-    white-space: pre-line;
 }
 
 .chart-box {

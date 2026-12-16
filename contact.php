@@ -126,7 +126,6 @@ require_once __DIR__ . '/includes/navbar.php';
                             <option value="materials.php" <?php echo $pageAffected === 'materials.php' ? 'selected' : ''; ?>>Learning Materials</option>
                             <option value="quiz.php" <?php echo $pageAffected === 'quiz.php' ? 'selected' : ''; ?>>Diagnostic Quiz</option>
                             <option value="analytics.php" <?php echo $pageAffected === 'analytics.php' ? 'selected' : ''; ?>>Learning Analytics</option>
-                            <option value="tutor.php" <?php echo $pageAffected === 'tutor.php' ? 'selected' : ''; ?>>AI Micro-Tutor</option>
                             <option value="planner.php" <?php echo $pageAffected === 'planner.php' ? 'selected' : ''; ?>>Revision Planner</option>
                             <option value="lecturer_dashboard.php" <?php echo $pageAffected === 'lecturer_dashboard.php' ? 'selected' : ''; ?>>Lecturer Dashboard</option>
                         </select>

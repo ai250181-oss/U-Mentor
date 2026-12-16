@@ -222,13 +222,12 @@ require_once __DIR__ . '/includes/sidebar.php';
     <?php if (!empty($weakArr)): ?>
         <section class="card" aria-labelledby="weak-feedback-heading">
             <h2 id="weak-feedback-heading">Identified Weak Topics</h2>
-            <p>You scored below 60% in the following areas. Launch the AI Micro-Tutor or schedule a targeted revision block now:</p>
+            <p>You scored below 60% in the following areas. Schedule a targeted revision block or review the explanations below:</p>
             <div style="display: flex; flex-wrap: wrap; gap: 10px;">
                 <?php foreach ($weakArr as $wt): ?>
                     <div style="padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--danger-bg); display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
                         <strong style="color: var(--danger-tx);"><?php echo e($wt); ?></strong>
-                        <a href="tutor.php?topic=<?php echo urlencode($wt); ?>" class="btn btn-primary btn-sm">Ask Micro-Tutor</a>
-                        <a href="planner.php?topic=<?php echo urlencode($wt); ?>" class="btn btn-outline btn-sm">Add Study Plan</a>
+                        <a href="planner.php?topic=<?php echo urlencode($wt); ?>" class="btn btn-primary btn-sm">Add Study Plan</a>
                     </div>
                 <?php endforeach; ?>
             </div>

@@ -8,7 +8,7 @@
  */
 $docTitle = isset($pageTitle) && $pageTitle !== ''
     ? e($pageTitle) . ' | U-Mentor'
-    : 'U-Mentor | AI Study Companion & Performance Reporter';
+    : 'U-Mentor | Study Companion & Performance Reporter';
 $extraBodyClass = isset($bodyClass) ? ' ' . e($bodyClass) : '';
 ?>
 <!DOCTYPE html>
@@ -16,7 +16,7 @@ $extraBodyClass = isset($bodyClass) ? ' ' . e($bodyClass) : '';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="U-Mentor: AI Study Companion & Performance Reporter for university students and lecturers.">
+    <meta name="description" content="U-Mentor: Study Companion & Performance Reporter for university students and lecturers.">
     <title><?php echo $docTitle; ?></title>
     <link rel="stylesheet" href="assets/css/style.css">
     <?php if (!empty($useChartJs)): ?>

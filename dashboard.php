@@ -82,7 +82,7 @@ require_once __DIR__ . '/includes/sidebar.php';
         </div>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
             <a href="quiz.php" class="btn btn-secondary">Take Diagnostic Quiz</a>
-            <a href="tutor.php" class="btn btn-outline" style="border-color: #fff; color: #fff; background: transparent;">Ask AI Micro-Tutor</a>
+            <a href="planner.php" class="btn btn-outline" style="border-color: #fff; color: #fff; background: transparent;">Open Revision Planner</a>
         </div>
     </div>
 </div>
@@ -117,7 +117,7 @@ require_once __DIR__ . '/includes/sidebar.php';
     <section class="card" aria-labelledby="weak-topics-heading">
         <h2 id="weak-topics-heading">Weak Topics &amp; Next Actions</h2>
         <?php if (!empty($weakTopics)): ?>
-            <p>Based on your quiz attempts, prioritise these topics using the AI Micro-Tutor or Revision Planner:</p>
+            <p>Based on your quiz attempts, prioritise these topics in your Revision Planner or review your quiz explanations:</p>
             <div style="display: flex; flex-direction: column; gap: 10px;">
                 <?php foreach ($weakTopics as $topic): ?>
                     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--danger-bg);">
@@ -126,8 +126,8 @@ require_once __DIR__ . '/includes/sidebar.php';
                             <div style="font-size: 0.84rem; color: var(--text-700);">Needs targeted concept review</div>
                         </div>
                         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                            <a href="tutor.php?topic=<?php echo urlencode($topic); ?>" class="btn btn-primary btn-sm">Ask Micro-Tutor</a>
-                            <a href="planner.php?topic=<?php echo urlencode($topic); ?>" class="btn btn-outline btn-sm">Plan Revision</a>
+                            <a href="planner.php?topic=<?php echo urlencode($topic); ?>" class="btn btn-primary btn-sm">Plan Revision</a>
+                            <a href="quiz.php" class="btn btn-outline btn-sm">Review Quizzes</a>
                         </div>
                     </div>
                 <?php endforeach; ?>

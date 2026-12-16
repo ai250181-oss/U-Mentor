@@ -1,7 +1,7 @@
 <?php
 /**
  * Authenticated Dashboard Layout Shell (Topbar + Responsive Sidebar)
- * Expects $activePage (e.g. 'dashboard', 'materials', 'quiz', 'analytics', 'tutor', 'planner', 'lecturer_dashboard')
+ * Expects $activePage (e.g. 'dashboard', 'materials', 'quiz', 'analytics', 'planner', 'lecturer_dashboard')
  */
 $active = $activePage ?? '';
 $role = currentUserRole();
@@ -70,12 +70,6 @@ $userName = currentUserName();
                             <a href="analytics.php" class="<?php echo $active === 'analytics' ? 'active' : ''; ?>">
                                 <span class="nav-icon" aria-hidden="true">&#128200;</span>
                                 <span>Learning Analytics</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="tutor.php" class="<?php echo $active === 'tutor' ? 'active' : ''; ?>">
-                                <span class="nav-icon" aria-hidden="true">&#129302;</span>
-                                <span>AI Micro-Tutor</span>
                             </a>
                         </li>
                         <li>

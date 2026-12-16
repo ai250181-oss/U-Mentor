@@ -11,11 +11,11 @@ require_once __DIR__ . '/includes/navbar.php';
 <main id="main-content" class="page-container" tabindex="-1">
     <section class="card card-hero">
         <span class="badge badge-info" style="margin-bottom: 10px;">About the Platform &bull; BIC21203</span>
-        <h1>About U-Mentor: AI Study Companion &amp; Performance Reporter</h1>
+        <h1>About U-Mentor: Study Companion &amp; Performance Reporter</h1>
         <p style="margin-bottom: 0; max-width: 820px; opacity: 0.94;">
-            U-Mentor is an academic learning companion designed for university courses to connect study materials,
-            diagnostic quizzes, real-time analytics, structured AI micro-tutoring, revision planning, and
-            lecturer class insights into one unified workflow.
+            U-Mentor is a self-contained academic learning platform designed for university courses to connect
+            study materials, diagnostic quizzes, real-time analytics, revision planning, and lecturer class
+            insights into one unified workflow.
         </p>
     </section>
 
@@ -41,8 +41,8 @@ require_once __DIR__ . '/includes/navbar.php';
             <p><strong>Core Objectives:</strong></p>
             <ul>
                 <li>Provide secure role-based workspaces for <strong>university students</strong> and <strong>lecturers</strong>.</li>
-                <li>Operate a continuous 7-stage learning cycle backed by a relational MySQL database.</li>
-                <li>Deliver transparent 3-step explanations via the AI Micro-Tutor (Root Concept, Misconception Check, Analogy).</li>
+                <li>Operate a continuous 6-stage learning cycle backed by a relational MySQL database.</li>
+                <li>Deliver question-by-question diagnostic feedback and weak-topic revision priorities.</li>
                 <li>Support inclusive, low-bandwidth access aligned with SDG 9, Target 9.c.</li>
             </ul>
             <p style="margin-bottom: 0;">
@@ -55,7 +55,7 @@ require_once __DIR__ . '/includes/navbar.php';
     <section class="card" aria-labelledby="features-overview-heading">
         <h2 id="features-overview-heading">Main System Features</h2>
         <img src="assets/images/learning-cycle.svg"
-             alt="U-Mentor seven-stage learning cycle: Materials, Diagnostic Quiz, Score Analysis, Weak Topics, AI Micro-Tutor, Revision Planner, Mastery Growth"
+             alt="U-Mentor six-stage learning cycle: Materials, Diagnostic Quiz, Score Analysis, Weak Topics, Revision Planner, Mastery Growth"
              width="720" height="200" style="margin: 12px auto 20px;">
         <div class="grid-3">
             <div>
@@ -71,8 +71,8 @@ require_once __DIR__ . '/includes/navbar.php';
                 <p>Interactive Chart.js trend lines and topic mastery bars computed strictly from real quiz records.</p>
             </div>
             <div>
-                <h3>4. AI Micro-Tutor</h3>
-                <p>Structured 3-step pedagogical guidance with optional server-side Gemini API and transparent Demo Mode.</p>
+                <h3>4. Weak-Topic Diagnostics</h3>
+                <p>Automatically flags sub-60% topics after every attempt and links them directly to your revision schedule.</p>
             </div>
             <div>
                 <h3>5. Revision Planner</h3>

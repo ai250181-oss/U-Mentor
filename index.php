@@ -2,7 +2,7 @@
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/functions.php';
 
-$pageTitle = 'AI Study Companion & Performance Reporter';
+$pageTitle = 'Study Companion & Performance Reporter';
 $activePage = 'home';
 require_once __DIR__ . '/includes/header.php';
 require_once __DIR__ . '/includes/navbar.php';
@@ -13,11 +13,11 @@ require_once __DIR__ . '/includes/navbar.php';
         <div class="hero-grid">
             <div class="hero-copy">
                 <span class="eyebrow">BIC21203 Academic Platform &bull; SDG 9.c Ready</span>
-                <h1>U-Mentor: AI Study Companion &amp; Performance Reporter</h1>
+                <h1>U-Mentor: Study Companion &amp; Performance Reporter</h1>
                 <p>
                     Transform passive notes into measurable academic improvement. U-Mentor connects your
-                    learning materials, diagnostic quizzes, topic-level analytics, targeted AI Micro-Tutor
-                    explanations, and chronotype-aware revision planning in one cohesive university workspace.
+                    learning materials, diagnostic quizzes, topic-level analytics, and chronotype-aware
+                    revision planning in one self-contained university workspace.
                 </p>
                 <div class="hero-actions">
                     <?php if (isLoggedIn()): ?>
@@ -34,7 +34,7 @@ require_once __DIR__ . '/includes/navbar.php';
 
             <div class="hero-visual">
                 <img src="assets/images/hero-learning.svg"
-                     alt="U-Mentor student dashboard preview showing topic mastery bars, quiz trend chart, and AI Micro-Tutor"
+                     alt="U-Mentor student dashboard preview showing topic mastery bars, quiz trend chart, and revision plan"
                      width="560" height="380">
             </div>
         </div>
@@ -42,13 +42,13 @@ require_once __DIR__ . '/includes/navbar.php';
 
     <section class="section-block" aria-labelledby="cycle-heading">
         <div class="section-heading">
-            <h2 id="cycle-heading">The U-Mentor 7-Stage Learning Cycle</h2>
-            <p>Every module shares live database progress so weak topics flow directly into targeted tutoring and scheduled revision.</p>
+            <h2 id="cycle-heading">The U-Mentor 6-Stage Learning Cycle</h2>
+            <p>Every module shares live database progress so weak topics flow directly into targeted quiz practice and scheduled revision.</p>
         </div>
 
         <div class="card" style="padding: 16px;">
             <img src="assets/images/learning-cycle.svg"
-                 alt="Diagram illustrating the seven stages: Study Materials, Diagnostic Quiz, Score Analysis, Weak Topics, AI Micro-Tutor, Revision Planner, and Mastery Growth"
+                 alt="Diagram illustrating the six stages: Study Materials, Diagnostic Quiz, Score Analysis, Weak Topics, Revision Planner, and Mastery Growth"
                  width="720" height="200" style="margin: 0 auto;">
         </div>
 
@@ -75,13 +75,13 @@ require_once __DIR__ . '/includes/navbar.php';
             </article>
             <article class="cycle-step">
                 <span class="cycle-step-num">05</span>
-                <h3>AI Micro-Tutor</h3>
-                <p>Learn root concepts, misconceptions, and analogies.</p>
+                <h3>Revision Plan</h3>
+                <p>Schedule focused tasks matched to your chronotype.</p>
             </article>
             <article class="cycle-step">
                 <span class="cycle-step-num">06</span>
-                <h3>Revision Plan</h3>
-                <p>Schedule focused tasks matched to your chronotype.</p>
+                <h3>Mastery Growth</h3>
+                <p>Retest weak areas and track improvement over time.</p>
             </article>
         </div>
     </section>
@@ -106,14 +106,14 @@ require_once __DIR__ . '/includes/navbar.php';
             </article>
 
             <article class="card">
-                <img src="assets/images/ai-tutor-guide.svg"
-                     alt="Three-step AI Micro-Tutor explanation model"
+                <img src="assets/images/revision-planner.svg"
+                     alt="Chronotype-aware revision planner schedule illustration"
                      width="420" height="260" style="border-radius: 10px; margin-bottom: 16px;">
-                <h3>Structured AI Micro-Tutor</h3>
+                <h3>Chronotype Revision Planner</h3>
                 <ul>
-                    <li>Explains the root concept clearly before jumping to answers.</li>
-                    <li>Highlights why common misconceptions happen.</li>
-                    <li>Supports server-side Gemini API with transparent Demonstration Mode fallback.</li>
+                    <li>Turns flagged weak topics into high-priority revision tasks in one click.</li>
+                    <li>Supports Early Bird, Standard Day, and Night Owl focus preferences.</li>
+                    <li>Fully self-contained in PHP and MySQL with zero external API or third-party dependencies.</li>
                 </ul>
             </article>
 

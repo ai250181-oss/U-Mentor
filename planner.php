@@ -257,7 +257,7 @@ require_once __DIR__ . '/includes/sidebar.php';
 
             <div class="form-group">
                 <label for="notes">Revision Notes (Optional)</label>
-                <textarea id="notes" name="notes" rows="2" placeholder="Chapters, exercises, or Micro-Tutor questions to review"></textarea>
+                <textarea id="notes" name="notes" rows="2" placeholder="Chapters, lecture slides, or practice exercises to review"></textarea>
             </div>
 
             <button type="submit" name="add_plan" class="btn btn-primary" style="width: 100%;">Add Study Task</button>
@@ -336,8 +336,8 @@ require_once __DIR__ . '/includes/sidebar.php';
                             Edit Task
                         </button>
 
-                        <a href="tutor.php?topic=<?php echo urlencode($plan['topic']); ?>" class="btn btn-secondary btn-sm">
-                            Micro-Tutor Help
+                        <a href="quiz.php" class="btn btn-secondary btn-sm">
+                            Practise Quiz
                         </a>
 
                         <form method="POST" action="planner.php" style="margin: 0;"

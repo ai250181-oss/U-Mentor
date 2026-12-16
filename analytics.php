@@ -40,9 +40,9 @@ if ($summary['total_quizzes'] === 0) {
 } elseif ($averageScore >= 80) {
     $performanceMsg = 'Excellent mastery overall! Focus on sustaining your strong topics and reviewing any edge cases.';
 } elseif ($averageScore >= 60) {
-    $performanceMsg = 'Solid progress! Use the AI Micro-Tutor and Revision Planner to strengthen your sub-60% topics.';
+    $performanceMsg = 'Solid progress! Use the Revision Planner and quiz review explanations to strengthen your sub-60% topics.';
 } else {
-    $performanceMsg = 'Foundation building stage: start with your weakest topic in the AI Micro-Tutor and schedule daily 30-minute study blocks.';
+    $performanceMsg = 'Foundation building stage: schedule daily 30-minute study blocks in the Revision Planner for your weakest topics and retake diagnostic quizzes.';
 }
 
 // Prepare chronological Chart.js series (oldest -> newest)
@@ -149,8 +149,8 @@ require_once __DIR__ . '/includes/sidebar.php';
                             <span class="badge badge-danger"><?php echo number_format($wt['accuracy'], 1); ?>% (<?php echo (int)$wt['correct']; ?>/<?php echo (int)$wt['total']; ?>)</span>
                         </div>
                         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                            <a href="tutor.php?topic=<?php echo urlencode($wt['topic']); ?>" class="btn btn-primary btn-sm">Explain with Micro-Tutor</a>
-                            <a href="planner.php?topic=<?php echo urlencode($wt['topic']); ?>" class="btn btn-outline btn-sm">Schedule Revision</a>
+                            <a href="planner.php?topic=<?php echo urlencode($wt['topic']); ?>" class="btn btn-primary btn-sm">Schedule Revision</a>
+                            <a href="quiz.php" class="btn btn-outline btn-sm">Practise Quiz</a>
                         </div>
                     </div>
                 <?php endforeach; ?>

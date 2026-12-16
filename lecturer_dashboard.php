@@ -147,7 +147,7 @@ if (!empty($attentionTopics)) {
         $interventions[] = [
             'topic'  => $at['topic'],
             'metric' => $at['accuracy'] . '% class accuracy',
-            'action' => 'Schedule a 15-minute live walkthrough on ' . $at['topic'] . ' during the next lecture, share worked examples in Learning Materials, and assign students to practise this topic in the AI Micro-Tutor.',
+            'action' => 'Schedule a 15-minute live walkthrough on ' . $at['topic'] . ' during the next lecture, share worked examples in Learning Materials, and encourage students to schedule targeted revision blocks and retake the Diagnostic Quiz.',
         ];
     }
 } elseif ($assessedStudentsCount > 0) {

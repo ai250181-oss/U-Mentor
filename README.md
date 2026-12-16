@@ -1,14 +1,14 @@
-# U-Mentor: AI Study Companion & Performance Reporter
+# U-Mentor: Study Companion & Performance Reporter
 
-U-Mentor is a PHP and MySQL university learning platform developed for **BIC21203 Web Development**. It guides students through an integrated 7-stage learning cycle (**Learning Materials → Diagnostic Quiz → Performance Analysis → Weak Topic Identification → AI Micro-Tutor → Revision Planning → Performance Improvement**) while providing lecturers with authorised cohort performance insights and supporting **UN SDG 9 (Target 9.c)** via an **Accessible Learning & Feedback Centre**.
+U-Mentor is a self-contained PHP and MySQL/MariaDB university learning platform developed for **BIC21203 Web Development**. It guides students through an integrated 6-stage learning cycle (**Learning Materials → Diagnostic Quiz → Performance Analysis → Weak Topic Identification → Revision Planning → Mastery Growth**) while providing lecturers with authorised cohort performance insights and supporting **UN SDG 9 (Target 9.c)** via an **Accessible Learning & Feedback Centre**.
 
 ---
 
-## 1. Project Structure (12 Distinct Pages)
+## 1. Project Structure (11 Distinct Pages)
 
 ### Public Pages
 1. `index.php` — Home & Platform Overview
-2. `about.php` — Background, Objectives, 7-Stage Learning Cycle & SDG 9.c Practices
+2. `about.php` — Background, Objectives, 6-Stage Learning Cycle & SDG 9.c Practices
 3. `register.php` — Student Registration (bcrypt hashing, confirm password, duplicate check, CSRF)
 4. `login.php` — Role-Based Authentication (`student` / `lecturer`)
 5. `contact.php` — SDG 9 Accessible Learning & Feedback Centre (stored in `feedback`)
@@ -19,14 +19,13 @@ U-Mentor is a PHP and MySQL university learning platform developed for **BIC2120
 7. `materials.php` — Learning Materials Manager (Full CRUD: Upload, Search/Filter, Edit, Download, Delete)
 8. `quiz.php` — Diagnostic Quiz Engine (MySQL question bank, auto-scoring, weak topic detection, attempt review)
 9. `analytics.php` — Learning Analytics (Chart.js trend & topic charts, strong/weak topic lists, history)
-10. `tutor.php` — AI Micro-Tutor (3-step pedagogical guidance: Root Concept, Misconception, Analogy)
-11. `planner.php` — Chronotype-Aware Revision Planner (Full CRUD: Early Bird / Standard Day / Night Owl)
+10. `planner.php` — Chronotype-Aware Revision Planner (Full CRUD: Early Bird / Standard Day / Night Owl)
 
 ### Lecturer Page (Authenticated `lecturer` role)
-12. `lecturer_dashboard.php` — Authorised Class Performance Overview, Topic Attention Alerts & Teaching Interventions
+11. `lecturer_dashboard.php` — Authorised Class Performance Overview, Topic Attention Alerts & Teaching Interventions
 
 ### Supporting Directories
-- `config/` — `database.php` (PDO MySQL connection), `ai.php` (optional server-side Gemini API key loader)
+- `config/` — `database.php` (PDO MySQL connection)
 - `includes/` — `auth.php`, `functions.php`, `header.php`, `navbar.php`, `sidebar.php`, `footer.php`
 - `assets/` — `css/style.css`, `js/script.js`, `images/` (6 lightweight SVGs), `media/` (accessible WAV focus cue + WebVTT captions)
 - `database/` — `u_mentor.sql` (complete fresh database export), `migrations.sql` (non-destructive upgrade script), `ERD.md` (schema & Mermaid ERD)
@@ -73,7 +72,7 @@ http://localhost/U-Mentor/
 
 | Role | Full Name | Email | Password | Authorised Scope |
 |---|---|---|---|---|
-| **Student** | Demo Student | `student.demo@u-mentor.edu.my` | `Student@123` | Student dashboard, materials, quizzes, analytics, tutor, planner |
+| **Student** | Demo Student | `student.demo@u-mentor.edu.my` | `Student@123` | Student dashboard, materials, quizzes, analytics, planner |
 | **Lecturer 1** | Dr. Farah Nordin | `lecturer.demo@u-mentor.edu.my` | `Lecturer@123` | Courses `BIC21203` & `BIC20904` |
 | **Lecturer 2** | Assoc. Prof. Hafiz | `lecturer2.demo@u-mentor.edu.my` | `Lecturer@123` | Course `BIC10403` only (isolated from Lecturer 1) |
 
@@ -81,25 +80,9 @@ http://localhost/U-Mentor/
 
 ---
 
-## 4. Optional AI Integration (Gemini API — Server-Side Only)
+## 4. Security & Accessibility Highlights
 
-By default, `tutor.php` runs in **Demonstration Mode** using U-Mentor's structured academic knowledge base and clearly labels every response as Demonstration Mode.
-
-To enable live server-side Gemini AI responses without exposing keys to the browser:
-1. Set an environment variable `GEMINI_API_KEY`, **or** create `config/ai.local.php`:
-   ```php
-   <?php
-   return [
-       'gemini_api_key' => 'YOUR_GEMINI_API_KEY_HERE',
-       'gemini_model'   => 'gemini-2.0-flash',
-   ];
-   ```
-2. `tutor.php` uses PHP cURL (`config/ai.php`) on the server and automatically switches its mode badge to **Live Gemini AI**.
-
----
-
-## 5. Security & Accessibility Highlights
-
+- **Self-Contained Architecture:** Operates locally on PHP, MySQL/MariaDB, HTML5, CSS3, and JavaScript with zero external AI APIs, third-party OAuth providers, or API key requirements.
 - **Prepared Statements (PDO):** Parameterised queries (`EMULATE_PREPARES => false`) across all modules.
 - **Authentication & Sessions:** `password_hash()` / `password_verify()`, `session_regenerate_id(true)`, `httponly` & `samesite=Lax` session cookies.
 - **CSRF & XSS Protection:** Per-session CSRF tokens (`hash_equals`) on all state-changing forms; `htmlspecialchars(..., ENT_QUOTES, 'UTF-8')` on all dynamic output.
@@ -109,8 +92,7 @@ To enable live server-side Gemini AI responses without exposing keys to the brow
 
 ---
 
-## 6. Remaining Limitations
+## 5. Remaining Limitations
 
-- Live generative AI explanations require adding a server-side `GEMINI_API_KEY`; otherwise the tutor runs in transparent Demonstration Mode.
-- Google Calendar sync is intentionally omitted so the local XAMPP revision planner remains self-contained and reliable offline.
-- Accessibility measures follow practical engineering best practices rather than formal third-party WCAG audit certification.
+- Chart.js is loaded from a CDN in `includes/header.php` (if offline, analytics tables and progress bars still render cleanly).
+- Accessibility features reflect practical engineering best practices rather than formal third-party WCAG audit certification.

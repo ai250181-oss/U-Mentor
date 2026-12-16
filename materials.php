@@ -299,8 +299,8 @@ require_once __DIR__ . '/includes/sidebar.php';
         <h3>Connected Workflow Tip</h3>
         <p style="margin-bottom: 0;">
             Tagging your materials by topic helps keep your study plan organised. Once uploaded,
-            test your understanding with a <a href="quiz.php">Diagnostic Quiz</a> or clarify tricky concepts in the
-            <a href="tutor.php">AI Micro-Tutor</a>.
+            test your understanding with a <a href="quiz.php">Diagnostic Quiz</a> or schedule revision sessions in the
+            <a href="planner.php">Revision Planner</a>.
         </p>
     </section>
 </div>
@@ -351,8 +351,8 @@ require_once __DIR__ . '/includes/sidebar.php';
                         </button>
 
                         <a class="btn btn-secondary btn-sm"
-                           href="tutor.php?topic=<?php echo urlencode($m['topic'] ?: $m['title']); ?>">
-                            Ask Micro-Tutor
+                           href="planner.php?topic=<?php echo urlencode($m['topic'] ?: $m['title']); ?>">
+                            Plan Revision
                         </a>
 
                         <form method="POST" action="materials.php" style="margin: 0;"

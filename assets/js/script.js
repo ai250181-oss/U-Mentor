@@ -1,6 +1,6 @@
 /**
  * U-Mentor Shared Client Interactions
- * Accessible navigation toggles, Micro-Tutor quick topics, and inline edit helpers.
+ * Accessible navigation toggles and inline edit helpers.
  */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -50,32 +50,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 });
-
-/**
- * Helper for AI Micro-Tutor topic chips
- */
-function selectTutorTopic(topic, buttonEl) {
-    const topicInput = document.getElementById("topic");
-    const questionBox = document.getElementById("question");
-    if (!topicInput || !questionBox) return;
-
-    topicInput.value = topic;
-    if (topic === "Study Tips") {
-        questionBox.value = "Give me practical study and revision tips for upcoming university exams.";
-    } else if (!questionBox.value.trim() || questionBox.value.startsWith("Can you explain ")) {
-        questionBox.value = "Can you explain " + topic + " clearly, including common mistakes and an analogy?";
-    }
-
-    document.querySelectorAll(".chip-btn").forEach(function (btn) {
-        btn.classList.remove("active");
-        btn.setAttribute("aria-pressed", "false");
-    });
-    if (buttonEl) {
-        buttonEl.classList.add("active");
-        buttonEl.setAttribute("aria-pressed", "true");
-    }
-    questionBox.focus();
-}
 
 /**
  * Toggle inline edit panel on Materials / Planner items

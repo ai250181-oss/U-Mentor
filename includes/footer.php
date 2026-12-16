@@ -13,7 +13,7 @@ if (!empty($isAppShell)):
 <footer class="site-footer">
     <div class="footer-inner">
         <div class="footer-brand">
-            <strong>U-Mentor</strong> &mdash; AI Study Companion &amp; Performance Reporter
+            <strong>U-Mentor</strong> &mdash; Study Companion &amp; Performance Reporter
             <p class="footer-sub">Supporting inclusive, accessible university learning (SDG 9, Target 9.c).</p>
         </div>
         <nav class="footer-links" aria-label="Footer navigation">
