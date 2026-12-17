@@ -1,0 +1,23 @@
+# Environment and private configuration
+.env
+.env.*
+!.env.example
+config/*.local.php
+
+# Dependencies
+vendor/
+node_modules/
+
+# Temporary and system files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# Editor settings
+.vscode/
+.idea/
+
+# Uploaded files - keep upload protection
+uploads/*
+!uploads/.htaccess
