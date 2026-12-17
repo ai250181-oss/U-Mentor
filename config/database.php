@@ -5,7 +5,7 @@
  */
 
 $host = "localhost";
-$dbname = "u_mentor";
+$dbname = "u_mentor_latest";
 $username = "root";
 $password = "";
 
