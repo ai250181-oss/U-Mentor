@@ -11,7 +11,6 @@ $message = '';
 $messageType = '';
 $full_name = '';
 $email = '';
-$chronotype = 'Standard Day';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verifyCsrfToken();
@@ -20,11 +19,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
     $confirmPassword = $_POST['confirm_password'] ?? '';
-    $chronotype = $_POST['chronotype'] ?? 'Standard Day';
-
-    if (!in_array($chronotype, ['Early Bird', 'Standard Day', 'Night Owl'], true)) {
-        $chronotype = 'Standard Day';
-    }
 
     if ($full_name === '' || mb_strlen($full_name) < 2) {
         $message = 'Please enter your full name (at least 2 characters).';
@@ -48,15 +42,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
-            // Public registration always assigns the 'student' role for security.
+            // Public registration strictly creates student accounts only.
             $stmt = $conn->prepare(
-                "INSERT INTO users (full_name, email, password, role, chronotype)
-                 VALUES (?, ?, ?, 'student', ?)"
+                "INSERT INTO users (full_name, email, password, role)
+                 VALUES (?, ?, ?, 'student')"
             );
-            $stmt->execute([$full_name, $email, $hashedPassword, $chronotype]);
+            $stmt->execute([$full_name, $email, $hashedPassword]);
             $newUserId = (int)$conn->lastInsertId();
 
-            // Enroll new student into the baseline BIC21203 Web Development course if present
+            // Enroll new student into the baseline Web Development course if present
             $courseStmt = $conn->prepare("SELECT course_id FROM courses WHERE course_code = 'BIC21203' LIMIT 1");
             $courseStmt->execute();
             $baseCourse = $courseStmt->fetch();
@@ -83,8 +77,8 @@ require_once __DIR__ . '/includes/navbar.php';
 
 <main id="main-content" class="auth-wrapper" tabindex="-1">
     <section class="auth-card" aria-labelledby="register-title">
-        <h1 id="register-title">Join U-Mentor</h1>
-        <p class="auth-subtitle">Create your student account to start your personalised learning cycle.</p>
+        <h1 id="register-title">Student Registration</h1>
+        <p class="auth-subtitle">Create your student account to access materials, quizzes, analytics, and revision planning. Lecturer accounts are created by an administrator.</p>
 
         <?php if ($message !== ''): ?>
             <div class="alert <?php echo $messageType === 'success' ? 'alert-success' : 'alert-error'; ?>" role="alert">
@@ -107,15 +101,6 @@ require_once __DIR__ . '/includes/navbar.php';
                 <input type="email" id="email" name="email"
                        value="<?php echo e($email); ?>"
                        placeholder="student@university.edu.my" maxlength="150" required>
-            </div>
-
-            <div class="form-group">
-                <label for="chronotype">Preferred Study Chronotype</label>
-                <select id="chronotype" name="chronotype">
-                    <option value="Early Bird" <?php echo $chronotype === 'Early Bird' ? 'selected' : ''; ?>>Early Bird (Morning focus)</option>
-                    <option value="Standard Day" <?php echo $chronotype === 'Standard Day' ? 'selected' : ''; ?>>Standard Day (Daytime focus)</option>
-                    <option value="Night Owl" <?php echo $chronotype === 'Night Owl' ? 'selected' : ''; ?>>Night Owl (Evening focus)</option>
-                </select>
             </div>
 
             <div class="form-group">

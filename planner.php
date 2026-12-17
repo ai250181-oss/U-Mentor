@@ -5,15 +5,15 @@ require_once __DIR__ . '/includes/functions.php';
 
 requireRole('student');
 
+function validStudyDate(string $value): bool
+{
+    $date = DateTime::createFromFormat('!Y-m-d', $value);
+    return $date !== false && $date->format('Y-m-d') === $value;
+}
+
 $userId = currentUserId();
 $message = '';
 $messageType = '';
-
-// Fetch user's saved chronotype
-$uStmt = $conn->prepare("SELECT chronotype FROM users WHERE user_id = ? LIMIT 1");
-$uStmt->execute([$userId]);
-$userRow = $uStmt->fetch();
-$defaultChronotype = $userRow['chronotype'] ?? 'Standard Day';
 
 // Weak topics from diagnostic quizzes
 $weakTopics = getStudentWeakTopics($conn, $userId);
@@ -21,7 +21,6 @@ $prefillTopic = trim($_GET['topic'] ?? '');
 $prefillTitle = $prefillTopic !== '' ? ('Revise ' . $prefillTopic) : '';
 $prefillPriority = ($prefillTopic !== '' && in_array($prefillTopic, $weakTopics, true)) ? 'High' : 'Normal';
 
-$validChronotypes = ['Early Bird', 'Standard Day', 'Night Owl'];
 $validStatuses = ['Pending', 'Completed'];
 $validPriorities = ['Normal', 'High'];
 
@@ -34,25 +33,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_plan'])) {
     $studyDate = trim($_POST['study_date'] ?? '');
     $startTime = trim($_POST['start_time'] ?? '');
     $duration = max(10, min(360, (int)($_POST['duration_minutes'] ?? 45)));
-    $chronotype = $_POST['chronotype'] ?? $defaultChronotype;
     $priority = $_POST['priority'] ?? 'Normal';
     $notes = trim($_POST['notes'] ?? '');
 
     if ($topic === '') $topic = 'General';
-    if (!in_array($chronotype, $validChronotypes, true)) $chronotype = 'Standard Day';
     if (!in_array($priority, $validPriorities, true)) $priority = 'Normal';
 
-    if ($title === '' || $studyDate === '') {
+    if ($title === '' || !validStudyDate($studyDate) || ($startTime !== '' && !preg_match('/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/D', $startTime))) {
         $message = 'Please provide a study task title and study date.';
         $messageType = 'error';
     } else {
         $timeValue = $startTime !== '' ? $startTime : null;
         $stmt = $conn->prepare("
             INSERT INTO study_plans
-                (user_id, title, topic, study_date, start_time, duration_minutes, chronotype, priority, status, notes, created_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Pending', ?, NOW())
+                (user_id, title, topic, study_date, start_time, duration_minutes, priority, status, notes, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, 'Pending', ?, NOW())
         ");
-        $stmt->execute([$userId, $title, $topic, $studyDate, $timeValue, $duration, $chronotype, $priority, $notes]);
+        $stmt->execute([$userId, $title, $topic, $studyDate, $timeValue, $duration, $priority, $notes]);
 
         $message = 'Study session added to your revision planner!';
         $messageType = 'success';
@@ -71,17 +68,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['edit_plan'])) {
     $studyDate = trim($_POST['study_date'] ?? '');
     $startTime = trim($_POST['start_time'] ?? '');
     $duration = max(10, min(360, (int)($_POST['duration_minutes'] ?? 45)));
-    $chronotype = $_POST['chronotype'] ?? 'Standard Day';
     $priority = $_POST['priority'] ?? 'Normal';
     $status = $_POST['status'] ?? 'Pending';
     $notes = trim($_POST['notes'] ?? '');
 
     if ($topic === '') $topic = 'General';
-    if (!in_array($chronotype, $validChronotypes, true)) $chronotype = 'Standard Day';
     if (!in_array($priority, $validPriorities, true)) $priority = 'Normal';
     if (!in_array($status, $validStatuses, true)) $status = 'Pending';
 
-    if ($title === '' || $studyDate === '') {
+    if ($title === '' || !validStudyDate($studyDate) || ($startTime !== '' && !preg_match('/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/D', $startTime))) {
         $message = 'Task title and study date are required.';
         $messageType = 'error';
     } else {
@@ -89,10 +84,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['edit_plan'])) {
         $stmt = $conn->prepare("
             UPDATE study_plans
             SET title = ?, topic = ?, study_date = ?, start_time = ?, duration_minutes = ?,
-                chronotype = ?, priority = ?, status = ?, notes = ?
+                priority = ?, status = ?, notes = ?
             WHERE plan_id = ? AND user_id = ?
         ");
-        $stmt->execute([$title, $topic, $studyDate, $timeValue, $duration, $chronotype, $priority, $status, $notes, $planId, $userId]);
+        $stmt->execute([$title, $topic, $studyDate, $timeValue, $duration, $priority, $status, $notes, $planId, $userId]);
 
         $message = 'Study task updated successfully!';
         $messageType = 'success';
@@ -156,7 +151,7 @@ require_once __DIR__ . '/includes/sidebar.php';
 <div class="page-header">
     <div>
         <h1>Revision Planner</h1>
-        <p>Schedule focused revision sessions matched to your chronotype and weak quiz topics.</p>
+        <p>Schedule focused revision sessions based on your study goals and weak quiz topics.</p>
     </div>
     <a href="analytics.php" class="btn btn-secondary">Back to Analytics</a>
 </div>
@@ -196,7 +191,7 @@ require_once __DIR__ . '/includes/sidebar.php';
     </section>
 <?php endif; ?>
 
-<div class="grid-2" style="align-items: start;">
+<div>
     <section class="card" aria-labelledby="add-task-heading">
         <h2 id="add-task-heading">Add Study Task</h2>
         <form method="POST" action="planner.php">
@@ -243,17 +238,7 @@ require_once __DIR__ . '/includes/sidebar.php';
                 </div>
             </div>
 
-            <div class="form-group">
-                <label for="chronotype">Study Chronotype Preference</label>
-                <select id="chronotype" name="chronotype">
-                    <?php foreach ($validChronotypes as $ct): ?>
-                        <option value="<?php echo e($ct); ?>" <?php echo $defaultChronotype === $ct ? 'selected' : ''; ?>>
-                            <?php echo e($ct); ?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
-                <p class="form-hint"><?php echo e(getChronotypeRecommendation($defaultChronotype)); ?></p>
-            </div>
+            
 
             <div class="form-group">
                 <label for="notes">Revision Notes (Optional)</label>
@@ -264,33 +249,7 @@ require_once __DIR__ . '/includes/sidebar.php';
         </form>
     </section>
 
-    <section class="card" aria-labelledby="focus-cue-heading">
-        <h2 id="focus-cue-heading">Chronotype &amp; Accessible Focus Cue</h2>
-        <p>
-            Your account chronotype is set to <strong><?php echo e($defaultChronotype); ?></strong>.
-            Match demanding weak-topic sessions to your highest-energy hours:
-        </p>
-        <ul>
-            <li><strong>Early Bird:</strong> 06:30 &ndash; 10:30 for problem-solving and diagnostic quizzes.</li>
-            <li><strong>Standard Day:</strong> 09:00 &ndash; 17:00 structured 45-minute study blocks.</li>
-            <li><strong>Night Owl:</strong> 19:30 &ndash; 23:30 quiet evening deep-work blocks.</li>
-        </ul>
-
-        <figure class="media-player-card" style="margin: 16px 0 0;">
-            <figcaption><strong>Study Session Focus Chime (Accessible Audio Cue)</strong></figcaption>
-            <audio controls preload="metadata">
-                <source src="assets/media/u-mentor-focus-chime.wav" type="audio/wav">
-                <track kind="captions" src="assets/media/u-mentor-focus-chime.vtt" srclang="en" label="English cues" default>
-                Your browser does not support HTML5 audio playback.
-            </audio>
-            <details>
-                <summary style="cursor: pointer; font-weight: 600; color: var(--navy-900);">View Audio Cue Transcript</summary>
-                <p style="font-size: 0.88rem; margin-top: 8px; margin-bottom: 0;">
-                    Four-second ascending C-major harmonic chime (C4 &rarr; E4 &rarr; G4 &rarr; C5) signalling the start of a focused revision session.
-                </p>
-            </details>
-        </figure>
-    </section>
+    
 </div>
 
 <section class="card" aria-labelledby="upcoming-heading">
@@ -308,7 +267,6 @@ require_once __DIR__ . '/includes/sidebar.php';
                                 <span class="badge <?php echo $plan['priority'] === 'High' ? 'badge-danger' : 'badge-warn'; ?>">
                                     <?php echo e($plan['priority']); ?> Priority
                                 </span>
-                                <span class="badge badge-info"><?php echo e($plan['chronotype']); ?></span>
                             </div>
                         </div>
                         <div style="font-size: 0.9rem; color: var(--text-700);">
@@ -384,16 +342,7 @@ require_once __DIR__ . '/includes/sidebar.php';
                                     <label for="edur_<?php echo (int)$plan['plan_id']; ?>">Duration (mins)</label>
                                     <input type="number" id="edur_<?php echo (int)$plan['plan_id']; ?>" name="duration_minutes" min="10" max="360" value="<?php echo (int)$plan['duration_minutes']; ?>">
                                 </div>
-                                <div class="form-group">
-                                    <label for="ect_<?php echo (int)$plan['plan_id']; ?>">Chronotype</label>
-                                    <select id="ect_<?php echo (int)$plan['plan_id']; ?>" name="chronotype">
-                                        <?php foreach ($validChronotypes as $ct): ?>
-                                            <option value="<?php echo e($ct); ?>" <?php echo $plan['chronotype'] === $ct ? 'selected' : ''; ?>>
-                                                <?php echo e($ct); ?>
-                                            </option>
-                                        <?php endforeach; ?>
-                                    </select>
-                                </div>
+                                
                             </div>
 
                             <input type="hidden" name="status" value="<?php echo e($plan['status']); ?>">
@@ -427,7 +376,6 @@ require_once __DIR__ . '/includes/sidebar.php';
                         <th>Task</th>
                         <th>Topic</th>
                         <th>Date &amp; Duration</th>
-                        <th>Chronotype</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -437,7 +385,6 @@ require_once __DIR__ . '/includes/sidebar.php';
                             <td><strong><?php echo e($cp['title']); ?></strong></td>
                             <td><span class="badge badge-success"><?php echo e($cp['topic']); ?></span></td>
                             <td><?php echo e($cp['study_date']); ?> (<?php echo (int)$cp['duration_minutes']; ?> mins)</td>
-                            <td><?php echo e($cp['chronotype']); ?></td>
                             <td>
                                 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                                     <form method="POST" action="planner.php" style="margin: 0;">

@@ -78,7 +78,6 @@ require_once __DIR__ . '/includes/navbar.php';
 <main id="main-content" class="page-container" tabindex="-1">
     <section class="page-header">
         <div>
-            <span class="badge badge-info" style="margin-bottom: 8px;">SDG 9 Target 9.c &bull; Accessible Learning &amp; Feedback Centre</span>
             <h1>Contact &amp; Feedback Centre</h1>
             <p>Submit general feedback, ask academic platform questions, or report usability and accessibility issues.</p>
         </div>
@@ -149,17 +148,7 @@ require_once __DIR__ . '/includes/navbar.php';
         </section>
 
         <div style="display: flex; flex-direction: column; gap: 20px;">
-            <section class="card" aria-labelledby="a11y-practices-heading">
-                <h2 id="a11y-practices-heading">Implemented Accessibility Practices</h2>
-                <p>In line with SDG 9 (Target 9.c), U-Mentor applies the following inclusive web engineering practices:</p>
-                <ul>
-                    <li><strong>Keyboard Navigation:</strong> Skip-to-content link, Tab-accessible controls, and high-visibility focus rings.</li>
-                    <li><strong>Semantic Landmarks:</strong> Structured <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;aside&gt;</code>, and <code>&lt;footer&gt;</code> regions.</li>
-                    <li><strong>High Contrast &amp; Readable Type:</strong> Deep navy/white contrast with explicit text badges alongside colours.</li>
-                    <li><strong>Responsive &amp; Lightweight:</strong> Mobile-friendly navigation drawer and compact assets suitable for low-bandwidth access.</li>
-                    <li><strong>Form Clarity:</strong> Explicit <code>&lt;label for&gt;</code> associations and descriptive validation alerts.</li>
-                </ul>
-            </section>
+            
 
             <?php if (isLoggedIn()): ?>
                 <section class="card" aria-labelledby="my-feedback-heading">

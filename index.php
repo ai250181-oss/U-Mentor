@@ -12,16 +12,16 @@ require_once __DIR__ . '/includes/navbar.php';
     <section class="hero-section">
         <div class="hero-grid">
             <div class="hero-copy">
-                <span class="eyebrow">BIC21203 Academic Platform &bull; SDG 9.c Ready</span>
+                <span class="eyebrow">University Learning Platform</span>
                 <h1>U-Mentor: Study Companion &amp; Performance Reporter</h1>
                 <p>
                     Transform passive notes into measurable academic improvement. U-Mentor connects your
-                    learning materials, diagnostic quizzes, topic-level analytics, and chronotype-aware
+                    learning materials, diagnostic quizzes, topic-level analytics, and personalised
                     revision planning in one self-contained university workspace.
                 </p>
                 <div class="hero-actions">
                     <?php if (isLoggedIn()): ?>
-                        <a href="<?php echo currentUserRole() === 'lecturer' ? 'lecturer_dashboard.php' : 'dashboard.php'; ?>" class="btn btn-primary">
+                        <a href="<?php echo $dashboardUrl; ?>" class="btn btn-primary">
                             Go to My Dashboard
                         </a>
                     <?php else: ?>
@@ -76,7 +76,7 @@ require_once __DIR__ . '/includes/navbar.php';
             <article class="cycle-step">
                 <span class="cycle-step-num">05</span>
                 <h3>Revision Plan</h3>
-                <p>Schedule focused tasks matched to your chronotype.</p>
+                <p>Schedule focused tasks based on your learning goals.</p>
             </article>
             <article class="cycle-step">
                 <span class="cycle-step-num">06</span>
@@ -101,18 +101,18 @@ require_once __DIR__ . '/includes/navbar.php';
                 <ul>
                     <li>Personalised dashboard showing average score, weak topics, and upcoming tasks.</li>
                     <li>Attempt review with question-level explanations after every quiz.</li>
-                    <li>Early Bird, Standard Day, and Night Owl study planner preferences.</li>
+                    <li>Flexible revision dates, durations and priorities.</li>
                 </ul>
             </article>
 
             <article class="card">
                 <img src="assets/images/revision-planner.svg"
-                     alt="Chronotype-aware revision planner schedule illustration"
+                     alt="Revision planner schedule illustration"
                      width="420" height="260" style="border-radius: 10px; margin-bottom: 16px;">
-                <h3>Chronotype Revision Planner</h3>
+                <h3>Revision Planner</h3>
                 <ul>
                     <li>Turns flagged weak topics into high-priority revision tasks in one click.</li>
-                    <li>Supports Early Bird, Standard Day, and Night Owl focus preferences.</li>
+                    <li>Organise tasks by date, duration and priority.</li>
                     <li>Fully self-contained in PHP and MySQL with zero external API or third-party dependencies.</li>
                 </ul>
             </article>
@@ -131,28 +131,7 @@ require_once __DIR__ . '/includes/navbar.php';
         </div>
     </section>
 
-    <section class="section-block" style="padding-top: 0;" aria-labelledby="sdg-heading">
-        <div class="card grid-2" style="align-items: center;">
-            <div>
-                <span class="badge badge-info">SDG 9 &bull; Target 9.c</span>
-                <h2 id="sdg-heading" style="margin-top: 10px;">Accessible Learning &amp; Feedback Centre</h2>
-                <p>
-                    U-Mentor advances United Nations SDG 9 (Target 9.c) by delivering a lightweight,
-                    responsive, high-contrast academic platform that works smoothly on campus or low-bandwidth
-                    connections, paired with a dedicated Accessibility &amp; Usability Feedback Centre.
-                </p>
-                <div class="hero-actions">
-                    <a href="about.php" class="btn btn-secondary">Read About SDG 9 Integration</a>
-                    <a href="contact.php" class="btn btn-outline">Report Usability or Accessibility Issue</a>
-                </div>
-            </div>
-            <div>
-                <img src="assets/images/sdg9-accessibility.svg"
-                     alt="SDG 9 Target 9.c inclusive and accessible ICT learning illustration"
-                     width="420" height="260" style="margin: 0 auto;">
-            </div>
-        </div>
-    </section>
+    
 </main>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

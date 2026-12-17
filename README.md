@@ -1,98 +1,43 @@
 # U-Mentor: Study Companion & Performance Reporter
 
-U-Mentor is a self-contained PHP and MySQL/MariaDB university learning platform developed for **BIC21203 Web Development**. It guides students through an integrated 6-stage learning cycle (**Learning Materials → Diagnostic Quiz → Performance Analysis → Weak Topic Identification → Revision Planning → Mastery Growth**) while providing lecturers with authorised cohort performance insights and supporting **UN SDG 9 (Target 9.c)** via an **Accessible Learning & Feedback Centre**.
+U-Mentor is a local PHP/MySQL educational platform for students and lecturers. It uses PDO, PHP sessions, HTML, CSS and JavaScript without external services.
 
----
+## Roles and features
+- Students register publicly, sign in, manage personal learning materials, take diagnostic quizzes, review results and analytics, and manage revision tasks.
+- Lecturers sign in to monitor enrolled students, quiz performance and topic accuracy for assigned courses only.
+- Administrators create lecturer accounts and assign courses using the existing administrator workspace. No public administrator registration is available.
+- Contact and feedback are available through the contact page.
 
-## 1. Project Structure (11 Distinct Pages)
+## XAMPP installation (Windows)
+1. Back up the existing project folder and export the existing database in phpMyAdmin before changing files.
+2. Copy the project into `C:\xampp\htdocs\U-Mentor`. Keep any newer files in the existing uploads directory.
+3. Start Apache and MySQL in XAMPP. Open `http://localhost/phpmyadmin`.
+4. Existing expanded database: keep it unchanged. Do not import either full SQL dump or rerun the historical migration. This update needs no schema change.
+5. Fresh isolated installation only: import `database/u_mentor.sql` into an empty database. It is a historical snapshot containing accounts and records and DROP TABLE statements. Never import it over a live database. The root SQL file is an older snapshot, not the current schema.
+6. Older schema only: after backup, review `database/schema_upgrade_only.sql` and run it against a test copy first (MariaDB 10.4+). It adds schema objects but does not seed courses or accounts; course and quiz setup may still be needed. The historical `database/migrations.sql` includes demo accounts and data updates and is not intended for routine use.
+7. Check `config/database.php`. Local XAMPP defaults are root and an empty password; use a restricted database account and set UM_DB_USER and UM_DB_PASSWORD in the server environment when configured. Do not expose XAMPP to the public internet.
+8. Open `http://localhost/U-Mentor/`.
 
-### Public Pages
-1. `index.php` — Home & Platform Overview
-2. `about.php` — Background, Objectives, 6-Stage Learning Cycle & SDG 9.c Practices
-3. `register.php` — Student Registration (bcrypt hashing, confirm password, duplicate check, CSRF)
-4. `login.php` — Role-Based Authentication (`student` / `lecturer`)
-5. `contact.php` — SDG 9 Accessible Learning & Feedback Centre (stored in `feedback`)
-- `logout.php` — Session termination helper
+## Login and account management
+Students register at register.php. Existing accounts retain their passwords. Login redirects students to dashboard.php, lecturers to lecturer_dashboard.php and administrators to admin_lecturers.php.
 
-### Student Pages (Authenticated `student` role)
-6. `dashboard.php` — Personalised Student Dashboard (real quiz stats, weak topics, upcoming tasks)
-7. `materials.php` — Learning Materials Manager (Full CRUD: Upload, Search/Filter, Edit, Download, Delete)
-8. `quiz.php` — Diagnostic Quiz Engine (MySQL question bank, auto-scoring, weak topic detection, attempt review)
-9. `analytics.php` — Learning Analytics (Chart.js trend & topic charts, strong/weak topic lists, history)
-10. `planner.php` — Chronotype-Aware Revision Planner (Full CRUD: Early Bird / Standard Day / Night Owl)
+To create an administrator, open Command Prompt on the local server:
 
-### Lecturer Page (Authenticated `lecturer` role)
-11. `lecturer_dashboard.php` — Authorised Class Performance Overview, Topic Attention Alerts & Teaching Interventions
-
-### Supporting Directories
-- `config/` — `database.php` (PDO MySQL connection)
-- `includes/` — `auth.php`, `functions.php`, `header.php`, `navbar.php`, `sidebar.php`, `footer.php`
-- `assets/` — `css/style.css`, `js/script.js`, `images/` (6 lightweight SVGs), `media/` (accessible WAV focus cue + WebVTT captions)
-- `database/` — `u_mentor.sql` (complete fresh database export), `migrations.sql` (non-destructive upgrade script), `ERD.md` (schema & Mermaid ERD)
-- `uploads/` — Stored student learning materials (protected by `.htaccess` against script execution)
-
----
-
-## 2. XAMPP Setup & Installation Guide
-
-### Step 1: Set up XAMPP
-1. Install **XAMPP** (PHP 8.x + MariaDB/MySQL + Apache).
-2. Place the project folder inside `C:\xampp\htdocs\U-Mentor\` (accessible at `http://localhost/U-Mentor/`).
-
-### Step 2: Start Apache and MySQL
-1. Open **XAMPP Control Panel**.
-2. Click **Start** next to **Apache** and **MySQL** (default port `3306`; if your XAMPP uses port `3307`, update `$host` in `config/database.php` to `127.0.0.1;port=3307`).
-
-### Step 3: Import the SQL Database in phpMyAdmin
-- **Option A — Fresh Installation (Recommended for new setups):**
-  1. Open `http://localhost/phpmyadmin`.
-  2. Click **Import** (top menu), choose `database/u_mentor.sql`, and click **Import** / **Go**. This creates the `u_mentor` database with all 10 related tables and sample data.
-- **Option B — Upgrading an Existing `u_mentor` Database (Preserves existing data):**
-  1. Select the existing `u_mentor` database in phpMyAdmin.
-  2. Click **Import**, choose `database/migrations.sql`, and click **Import** / **Go**. All existing users, materials, quizzes, results, and study plans are preserved.
-
-### Step 4: Configure the Database Connection
-Verify `config/database.php`:
-```php
-$host = "localhost";
-$dbname = "u_mentor";
-$username = "root";
-$password = "";
+```bat
+cd /d C:\xampp\htdocs\U-Mentor
+C:\xampp\php\php.exe scripts\create_admin.php
 ```
 
-### Step 5: Open the Website
-Navigate in your browser to:
-```
-http://localhost/U-Mentor/
-```
+Enter your own name, email and strong unique password when prompted. The existing CLI utility echoes typed input, so run it privately. Do not pass passwords as command-line arguments. Sign in as administrator, create a lecturer account and optionally assign a course. Assigning an already assigned course transfers its lecturer access. Share the new credentials privately. Existing demo accounts in the historical snapshot have previously documented passwords; do not expose them on a network. No existing password is changed by this update.
 
----
+## Folder structure
+- Root PHP pages: public pages, student modules, lecturer dashboard and administrator workspace.
+- `includes/`: shared authentication, navigation, layout and functions.
+- `config/`: PDO database connection.
+- `assets/`: local CSS, JavaScript and illustrations.
+- `uploads/`: existing learning materials.
+- `database/`: historical database snapshots, migration and ERD.
+- `scripts/`: command-line administrator setup.
 
-## 3. Demonstration Accounts
-
-| Role | Full Name | Email | Password | Authorised Scope |
-|---|---|---|---|---|
-| **Student** | Demo Student | `student.demo@u-mentor.edu.my` | `Student@123` | Student dashboard, materials, quizzes, analytics, planner |
-| **Lecturer 1** | Dr. Farah Nordin | `lecturer.demo@u-mentor.edu.my` | `Lecturer@123` | Courses `BIC21203` & `BIC20904` |
-| **Lecturer 2** | Assoc. Prof. Hafiz | `lecturer2.demo@u-mentor.edu.my` | `Lecturer@123` | Course `BIC10403` only (isolated from Lecturer 1) |
-
-*(Existing baseline student accounts from `u_mentor.sql` are also preserved untouched.)*
-
----
-
-## 4. Security & Accessibility Highlights
-
-- **Self-Contained Architecture:** Operates locally on PHP, MySQL/MariaDB, HTML5, CSS3, and JavaScript with zero external AI APIs, third-party OAuth providers, or API key requirements.
-- **Prepared Statements (PDO):** Parameterised queries (`EMULATE_PREPARES => false`) across all modules.
-- **Authentication & Sessions:** `password_hash()` / `password_verify()`, `session_regenerate_id(true)`, `httponly` & `samesite=Lax` session cookies.
-- **CSRF & XSS Protection:** Per-session CSRF tokens (`hash_equals`) on all state-changing forms; `htmlspecialchars(..., ENT_QUOTES, 'UTF-8')` on all dynamic output.
-- **Ownership & Role Checks:** Students can only modify/delete their own `learning_materials`, `study_plans`, and `quiz_results`; lecturers can only view enrolled students and results for courses assigned to their `lecturer_id`.
-- **Upload Security:** Extension allow-list, `finfo_file()` MIME check, 5 MB limit, randomised filenames, and `uploads/.htaccess` blocking PHP execution.
-- **SDG 9.c Accessibility:** Semantic HTML5 landmarks, skip-to-content link, visible keyboard focus outlines, high-contrast palette, responsive sidebar/navbar, SVG illustrations, and captioned audio focus cue with transcript.
-
----
-
-## 5. Remaining Limitations
-
-- Chart.js is loaded from a CDN in `includes/header.php` (if offline, analytics tables and progress bars still render cleanly).
-- Accessibility features reflect practical engineering best practices rather than formal third-party WCAG audit certification.
+## Verification
+See TESTING.md for the local acceptance checklist. PHP syntax and shared JavaScript syntax were checked; database and browser tests must be performed on XAMPP.

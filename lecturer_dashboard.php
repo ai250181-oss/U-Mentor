@@ -81,7 +81,7 @@ if (!empty($filterCourseIds)) {
         FROM quiz_attempt_answers a
         INNER JOIN questions qs ON a.question_id = qs.question_id
         INNER JOIN quizzes q ON qs.quiz_id = q.quiz_id
-        INNER JOIN quiz_results qr ON a.result_id = qr.result_id
+        INNER JOIN quiz_results qr ON a.result_id = qr.result_id AND qr.quiz_id = q.quiz_id
         INNER JOIN course_enrollments ce ON ce.course_id = q.course_id AND ce.student_id = qr.user_id
         WHERE q.course_id IN ($placeholders)
         GROUP BY qs.topic

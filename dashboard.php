@@ -7,14 +7,13 @@ requireRole('student');
 
 $userId = currentUserId();
 
-// Student profile & chronotype
-$profileStmt = $conn->prepare("SELECT full_name, email, role, chronotype, created_at FROM users WHERE user_id = ? LIMIT 1");
+// Student profile
+$profileStmt = $conn->prepare("SELECT full_name, email, role, created_at FROM users WHERE user_id = ? LIMIT 1");
 $profileStmt->execute([$userId]);
 $profile = $profileStmt->fetch() ?: [
     'full_name'  => currentUserName(),
     'email'      => $_SESSION['email'] ?? '',
     'role'       => 'student',
-    'chronotype' => $_SESSION['chronotype'] ?? 'Standard Day',
 ];
 
 // Enrolled courses
@@ -75,9 +74,7 @@ require_once __DIR__ . '/includes/sidebar.php';
             <span class="badge badge-info" style="margin-bottom: 8px;">Student Learning Workspace</span>
             <h1 style="margin-bottom: 6px;">Welcome back, <?php echo e($profile['full_name']); ?>!</h1>
             <p style="margin: 0; opacity: 0.92;">
-                <?php echo e($profile['email']); ?> &bull;
-                Chronotype: <strong><?php echo e($profile['chronotype']); ?></strong>
-                (<?php echo e(getChronotypeRecommendation($profile['chronotype'])); ?>)
+                <?php echo e($profile['email']); ?>
             </p>
         </div>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
