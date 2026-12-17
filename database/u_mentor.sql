@@ -1,5 +1,5 @@
-﻿CREATE DATABASE IF NOT EXISTS `u_mentor` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-USE `u_mentor`;
+﻿CREATE DATABASE IF NOT EXISTS `u_mentor_latest` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `u_mentor_latest`;
 
 -- MariaDB dump 10.19  Distrib 10.4.32-MariaDB, for Win64 (AMD64)
 --
